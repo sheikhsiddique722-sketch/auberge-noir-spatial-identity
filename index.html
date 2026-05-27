@@ -1,0 +1,524 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HÅRKA — A Forest Sanctuary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-mark">H<span class="dot"></span>Å<span class="dot"></span>R<span class="dot"></span>K<span class="dot"></span>A</div>
+  <ul class="nav-links">
+    <li><a href="#sanctuary">Sanctuary</a></li>
+    <li><a href="#identity">Identity</a></li>
+    <li><a href="#spaces">Spaces</a></li>
+    <li><a href="#wayfinding">Wayfinding</a></li>
+    <li><a href="#table">The Table</a></li>
+  </ul>
+  <button class="nav-reserve">Reserve</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-photo">
+    <img id="hero-img"
+         src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=85"
+         alt="Lapland pine forest at dusk" loading="eager"/>
+  </div>
+  <div class="hero-atmosphere"></div>
+  <div class="hero-embers" id="embers"></div>
+  <svg class="hero-trees" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="treeFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#050403" stop-opacity="0.3"/>
+        <stop offset="1" stop-color="#050403" stop-opacity="1"/>
+      </linearGradient>
+      <radialGradient id="emberGlow" cx="0.5" cy="0.5">
+        <stop offset="0" stop-color="#b5894e" stop-opacity="0.35"/>
+        <stop offset="1" stop-color="#b5894e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- Far ember glow -->
+    <ellipse cx="1100" cy="500" rx="500" ry="280" fill="url(#emberGlow)"/>
+    <!-- Far trees layer -->
+    <g fill="#15110f" opacity="0.7">
+      <path d="M50,900 L50,500 L40,490 L60,470 L50,450 L70,430 L60,400 L80,420 L90,400 L100,420 L110,400 L120,430 L110,460 L130,480 L120,500 L130,900 Z"/>
+      <path d="M180,900 L180,420 L170,410 L185,390 L175,370 L195,350 L185,320 L205,340 L215,320 L225,340 L235,320 L245,350 L235,380 L255,400 L245,420 L255,900 Z"/>
+      <path d="M340,900 L340,540 L330,530 L345,510 L335,490 L355,470 L345,440 L365,460 L375,440 L385,460 L395,440 L405,470 L395,500 L415,520 L405,540 L415,900 Z"/>
+      <path d="M480,900 L480,460 L470,450 L485,430 L475,410 L495,390 L485,360 L505,380 L515,360 L525,380 L535,360 L545,390 L535,420 L555,440 L545,460 L555,900 Z"/>
+      <path d="M650,900 L650,500 L640,490 L655,470 L645,450 L665,430 L655,400 L675,420 L685,400 L695,420 L705,400 L715,430 L705,460 L725,480 L715,500 L725,900 Z"/>
+      <path d="M820,900 L820,440 L810,430 L825,410 L815,390 L835,370 L825,340 L845,360 L855,340 L865,360 L875,340 L885,370 L875,400 L895,420 L885,440 L895,900 Z"/>
+      <path d="M980,900 L980,520 L970,510 L985,490 L975,470 L995,450 L985,420 L1005,440 L1015,420 L1025,440 L1035,420 L1045,450 L1035,480 L1055,500 L1045,520 L1055,900 Z"/>
+      <path d="M1140,900 L1140,460 L1130,450 L1145,430 L1135,410 L1155,390 L1145,360 L1165,380 L1175,360 L1185,380 L1195,360 L1205,390 L1195,420 L1215,440 L1205,460 L1215,900 Z"/>
+      <path d="M1310,900 L1310,500 L1300,490 L1315,470 L1305,450 L1325,430 L1315,400 L1335,420 L1345,400 L1355,420 L1365,400 L1375,430 L1365,460 L1385,480 L1375,500 L1385,900 Z"/>
+      <path d="M1470,900 L1470,440 L1460,430 L1475,410 L1465,390 L1485,370 L1475,340 L1495,360 L1505,340 L1515,360 L1525,340 L1535,370 L1525,400 L1545,420 L1535,440 L1545,900 Z"/>
+    </g>
+    <!-- Closer trees layer -->
+    <g fill="#0a0807">
+      <path d="M-20,900 L-20,560 L-35,540 L-15,510 L-30,480 L-10,450 L-25,420 L0,440 L15,410 L30,440 L45,410 L60,450 L45,480 L70,510 L55,540 L70,900 Z"/>
+      <path d="M250,900 L250,500 L235,480 L255,450 L240,420 L260,390 L245,360 L270,380 L285,350 L300,380 L315,350 L330,390 L315,420 L340,450 L325,480 L340,900 Z"/>
+      <path d="M560,900 L560,580 L545,560 L565,530 L550,500 L570,470 L555,440 L580,460 L595,430 L610,460 L625,430 L640,470 L625,500 L650,530 L635,560 L650,900 Z"/>
+      <path d="M900,900 L900,520 L885,500 L905,470 L890,440 L910,410 L895,380 L920,400 L935,370 L950,400 L965,370 L980,410 L965,440 L990,470 L975,500 L990,900 Z"/>
+      <path d="M1230,900 L1230,580 L1215,560 L1235,530 L1220,500 L1240,470 L1225,440 L1250,460 L1265,430 L1280,460 L1295,430 L1310,470 L1295,500 L1320,530 L1305,560 L1320,900 Z"/>
+      <path d="M1550,900 L1550,540 L1535,520 L1555,490 L1540,460 L1560,430 L1545,400 L1570,420 L1585,390 L1600,420 L1620,900 Z"/>
+    </g>
+    <rect x="0" y="500" width="1600" height="400" fill="url(#treeFade)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">A Boutique Forest Sanctuary · Est. MMXIX</div>
+      <h1 class="hero-title">
+        Hårka<em>where the woods<br>keep quiet hours</em>
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">
+        Twelve blackened-timber cabins folded into a silver birch forest in eastern Lapland. A house of shadow, smoke, lamplight, and long, undisturbed silences.
+      </p>
+      <div class="hero-meta">
+        <span>Latitude<strong>66°34′N</strong></span>
+        <span>Cabins<strong>Twelve</strong></span>
+        <span>Pines<strong>Ten thousand</strong></span>
+        <span>Hours of stillness<strong>All of them</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Descend</div>
+</header>
+
+<!-- MANIFESTO -->
+<section id="sanctuary">
+  <div class="manifesto">
+    <div>
+      <div class="section-label">The Brief</div>
+      <div class="section-number">— ⅰ —</div>
+    </div>
+    <div class="manifesto-body">
+      <span class="drop">A</span>n identity carved, not printed. Hårka is built around the architecture of <em>shou sugi ban</em> — charred Scandinavian pine, finished by hand — and the discipline of Japanese <em>ma</em>, the deliberate emptiness between things. The brand system answers in kind: editorial restraint, deep shadow, ember-warm accents, and surfaces that ask to be touched.
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY -->
+<section id="identity" class="identity">
+  <div class="identity-grid">
+    <div class="identity-header">
+      <h2 class="identity-title">Identity, <em>quietly</em><br>composed.</h2>
+      <p class="identity-intro">
+        A monogram pressed into charred timber. A wordmark spaced like a slow breath. A palette drawn from peat, ember, bone, and bark — the colours of a fire at four in the morning.
+      </p>
+    </div>
+
+    <div class="identity-row">
+      <!-- Logo card -->
+      <div class="logo-card">
+        <div class="logo-meta">
+          <span>Primary Mark</span>
+          <span>01 / 04</span>
+        </div>
+        <div class="logo-mark">
+          <svg viewBox="0 0 200 200" fill="none">
+            <!-- Concentric circle (moon/clearing) -->
+            <circle cx="100" cy="100" r="78" stroke="#b5894e" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="100" cy="100" r="65" stroke="#d9d2c4" stroke-width="0.6" opacity="0.4"/>
+            <!-- Monogram H crossed with tree -->
+            <g stroke="#e8e2d4" stroke-width="1.4" stroke-linecap="round" fill="none">
+              <line x1="68" y1="55" x2="68" y2="145"/>
+              <line x1="132" y1="55" x2="132" y2="145"/>
+              <line x1="68" y1="100" x2="132" y2="100"/>
+            </g>
+            <!-- Vertical pine inside -->
+            <g stroke="#b5894e" stroke-width="1" stroke-linecap="round" fill="none">
+              <line x1="100" y1="45" x2="100" y2="155"/>
+              <line x1="100" y1="60" x2="92" y2="68"/>
+              <line x1="100" y1="60" x2="108" y2="68"/>
+              <line x1="100" y1="78" x2="88" y2="88"/>
+              <line x1="100" y1="78" x2="112" y2="88"/>
+              <line x1="100" y1="98" x2="84" y2="110"/>
+              <line x1="100" y1="98" x2="116" y2="110"/>
+              <line x1="100" y1="120" x2="80" y2="134"/>
+              <line x1="100" y1="120" x2="120" y2="134"/>
+            </g>
+            <!-- small dot beneath -->
+            <circle cx="100" cy="168" r="1.8" fill="#b5894e"/>
+          </svg>
+          <div class="logo-wordmark">HÅRKA</div>
+          <div class="logo-tagline">a forest house</div>
+        </div>
+        <div class="logo-meta">
+          <span>Carved · Pressed · Embossed</span>
+          <span>HRK·MMXIX</span>
+        </div>
+      </div>
+
+      <!-- Palette -->
+      <div class="palette-card">
+        <h4>Palette · 02 / 04</h4>
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #0a0908;"></div>
+          <div class="swatch-name">Sumi <small>Charred ink</small></div>
+          <div class="swatch-hex">#0A0908</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #2a2420;"></div>
+          <div class="swatch-name">Bark <small>Burnt pine</small></div>
+          <div class="swatch-hex">#2A2420</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #b5894e;"></div>
+          <div class="swatch-name">Ember <small>Candlelight</small></div>
+          <div class="swatch-hex">#B5894E</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #c9bfb1;"></div>
+          <div class="swatch-name">Linen <small>Bone neutral</small></div>
+          <div class="swatch-hex">#C9BFB1</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #6b3a1f;"></div>
+          <div class="swatch-name">Rust <small>Lichen, old leather</small></div>
+          <div class="swatch-hex">#6B3A1F</div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="typography-card">
+        <h4>Typography · 03 / 04</h4>
+        <div class="type-spec">
+          <div class="type-spec-label">Display — Fraunces</div>
+          <div class="type-sample">Aa Hh</div>
+          <div class="type-sample italic" style="margin-top: -0.4rem;">Quiet hours</div>
+          <div class="type-meta">9–144 opt · 200/300 · −0.02em</div>
+        </div>
+        <div class="type-spec">
+          <div class="type-spec-label">Body — Cormorant Garamond</div>
+          <div class="type-sample" style="font-size: 1.6rem; font-style: italic;">Folded into birch.</div>
+          <div class="type-meta">Italic 300 · Editorial copy</div>
+        </div>
+        <div class="type-spec">
+          <div class="type-spec-label">Functional — Inter Tight</div>
+          <div class="type-sample sans">Reserve · Arrive · Stay</div>
+          <div class="type-meta">200/300 · 0.3em tracked · UPPERCASE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section id="spaces" class="spaces">
+  <div class="spaces-header">
+    <h2 class="spaces-title">The <em>twelve</em><br>cabins.</h2>
+    <p class="hero-desc" style="max-width:42ch;">
+      Each suite is named for the hour it was photographed. Charred-timber exteriors, oiled walnut floors, soaking tubs cut from a single block of stone, and windows the size of paintings.
+    </p>
+  </div>
+
+  <div class="spaces-grid">
+    <!-- Card 1 — large: interior with fire and stone -->
+    <div class="space-card large">
+      <div class="space-tag">Suite 03 · The Hearth</div>
+      <div class="space-visual">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85"
+             alt="The Hearth — cabin interior with warm fireplace light" loading="lazy"/>
+      </div>
+      <div class="space-overlay"></div>
+      <div class="space-meta">
+        <div class="space-info">
+          <h3>The Hearth<em>est. 04:12</em></h3>
+          <p>A stone fireplace, oiled walnut floor, a window the width of the wall.</p>
+        </div>
+        <div class="space-index">— 01</div>
+      </div>
+    </div>
+
+    <!-- Card 2 — medium: blackened timber exterior -->
+    <div class="space-card medium">
+      <div class="space-tag">Exterior · Charred Pine</div>
+      <div class="space-visual">
+        <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1100&q=85"
+             alt="Yakisugi — charred pine cabin exterior at night in the forest" loading="lazy"/>
+      </div>
+      <div class="space-overlay"></div>
+      <div class="space-meta">
+        <div class="space-info">
+          <h3>Yakisugi<em>exterior</em></h3>
+        </div>
+        <div class="space-index">— 02</div>
+      </div>
+    </div>
+
+    <!-- Card 3 — tall: bathing room with stone -->
+    <div class="space-card tall">
+      <div class="space-tag">Bathing · Soaking Stone</div>
+      <div class="space-visual">
+        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=85"
+             alt="The Bath — stone soaking tub in candlelight" loading="lazy"/>
+      </div>
+      <div class="space-overlay"></div>
+      <div class="space-meta">
+        <div class="space-info">
+          <h3>The Bath<em>cut from one stone</em></h3>
+          <p>Carved obsidian basalt, fed by a slow underfloor spring.</p>
+        </div>
+        <div class="space-index">— 03</div>
+      </div>
+    </div>
+
+    <!-- Card 4 — wide: dining hall -->
+    <div class="space-card wide">
+      <div class="space-tag">The Table · Communal Dining</div>
+      <div class="space-visual">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85"
+             alt="Bord — the long communal dining table by candlelight" loading="lazy"/>
+      </div>
+      <div class="space-overlay"></div>
+      <div class="space-meta">
+        <div class="space-info">
+          <h3>Bord<em>the long table</em></h3>
+          <p>Eighteen seats. Two services a day. No menus, only what was foraged that morning.</p>
+        </div>
+        <div class="space-index">— 04</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAYFINDING -->
+<section id="wayfinding" class="wayfinding">
+  <div class="way-container">
+    <div class="way-header">
+      <h2>Carved <em>wayfinding</em>,<br>not signage.</h2>
+      <p class="hero-desc" style="max-width: 44ch;">
+        Each direction is burned into a hand-planed block of pine and oiled by hand. The system uses only single glyphs — letters, numerals, and one small ember dot — to navigate the entire estate.
+      </p>
+    </div>
+    <div class="way-grid">
+      <div class="way-block">
+        <div class="way-num">No. 01</div>
+        <div class="way-glyph">N</div>
+        <div class="way-label">
+          <h4>Nord</h4>
+          <p>The Forest Path</p>
+        </div>
+      </div>
+      <div class="way-block">
+        <div class="way-num">No. 02</div>
+        <div class="way-glyph">S</div>
+        <div class="way-label">
+          <h4>Sauna</h4>
+          <p>Bathing House</p>
+        </div>
+      </div>
+      <div class="way-block">
+        <div class="way-num">No. 03</div>
+        <div class="way-glyph">Ⅻ</div>
+        <div class="way-label">
+          <h4>Bord</h4>
+          <p>Communal Dining</p>
+        </div>
+      </div>
+      <div class="way-block">
+        <div class="way-num">No. 04</div>
+        <div class="way-glyph">Å</div>
+        <div class="way-label">
+          <h4>Älv</h4>
+          <p>The River, 400m</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TACTILE / MATERIAL -->
+<section class="tactile">
+  <div class="tactile-container">
+    <div class="tactile-hero">
+      <div class="tactile-text">
+        <div class="section-label">Materiality</div>
+        <h2>Surfaces <em>that ask</em><br>to be touched.</h2>
+        <p>
+          A library of five primary materials sourced within a hundred kilometres of the property. Each is photographed at 04:00, the hour of softest ambient light, against the same blackened oak baseboard.
+        </p>
+      </div>
+      <div class="tactile-feature">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1100&q=85"
+             alt="Hand-pressed dark material — oiled walnut surface in low light" loading="lazy"/>
+      </div>
+    </div>
+
+    <div class="material-grid">
+      <div class="material">
+        <div class="material-inner">
+          <img src="https://images.unsplash.com/photo-1511407397940-d57f68e81203?auto=format&fit=crop&w=600&q=85"
+               alt="Yakisugi — charred pine wood texture close-up" loading="lazy"/>
+        </div>
+        <div class="material-label">
+          <h5>Yakisugi</h5>
+          <small>charred pine</small>
+        </div>
+      </div>
+      <div class="material">
+        <div class="material-inner">
+          <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=600&q=85"
+               alt="Basalt — dark obsidian stone texture" loading="lazy"/>
+        </div>
+        <div class="material-label">
+          <h5>Basalt</h5>
+          <small>obsidian stone</small>
+        </div>
+      </div>
+      <div class="material">
+        <div class="material-inner">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=85"
+               alt="Linen — Belgian flax weave texture" loading="lazy"/>
+        </div>
+        <div class="material-label">
+          <h5>Linen</h5>
+          <small>belgian flax</small>
+        </div>
+      </div>
+      <div class="material">
+        <div class="material-inner">
+          <img src="https://images.unsplash.com/photo-1571168574416-4e5a0d6daa46?auto=format&fit=crop&w=600&q=85"
+               alt="Patina — aged brass surface with warm oxidation" loading="lazy"/>
+        </div>
+        <div class="material-label">
+          <h5>Patina</h5>
+          <small>aged brass</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SHOWCASE -->
+<section id="table" class="menu">
+  <div class="menu-container">
+    <div class="menu-text">
+      <div class="section-label">The Table</div>
+      <h2>A <em>leather-bound</em><br>supper.</h2>
+      <p>
+        Menus are hand-pressed each morning onto vegetable-tanned leather covers, blind-embossed with the Hårka monogram. They are not given out — they are read once, at the table, by the head forager.
+      </p>
+      <div class="hero-meta" style="margin-top: 0;">
+        <span>Edition<strong>No. 218</strong></span>
+        <span>Course count<strong>Nine</strong></span>
+        <span>Wine pairings<strong>Optional</strong></span>
+      </div>
+    </div>
+    <div class="leather-menu">
+      <div class="menu-header-text">
+        <small>Hårka · Wednesday</small>
+        <h3>Nine Courses</h3>
+        <div class="ornament">· · · ✦ · · ·</div>
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="menu-item-name">Birch-smoked trout, juniper ash<small>Course One</small></div>
+          <div class="menu-item-price">i.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Cold pine broth, lovage<small>Course Three</small></div>
+          <div class="menu-item-price">iii.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Reindeer, charred shallot, lichen<small>Course Five</small></div>
+          <div class="menu-item-price">v.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Cloudberry, brown butter, oat<small>Course Seven</small></div>
+          <div class="menu-item-price">vii.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">Aged gouda, bog myrtle honey<small>Course Nine</small></div>
+          <div class="menu-item-price">ix.</div>
+        </div>
+      </div>
+      <div class="menu-footer-mark">— hårka · est. mmxix —</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats">
+  <div class="stats-container">
+    <div class="stat">
+      <div class="stat-num">12<sub>·</sub></div>
+      <div class="stat-label">Cabins on the estate</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">96<sub>%</sub></div>
+      <div class="stat-label">Materials sourced locally</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0<sub>·</sub></div>
+      <div class="stat-label">Televisions, anywhere</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2<sub>·</sub></div>
+      <div class="stat-label">Services daily, breakfast & supper</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>HÅRKA</h3>
+        <p>A twelve-cabin forest house on the eastern edge of Lapland. Open from the first frost to the last thaw. By invitation, by recommendation, or by patience.</p>
+      </div>
+      <div class="footer-col">
+        <h5>The House</h5>
+        <ul>
+          <li><a href="#">Cabins</a></li>
+          <li><a href="#">Bathing</a></li>
+          <li><a href="#">The Table</a></li>
+          <li><a href="#">Forest</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="#">Identity</a></li>
+          <li><a href="#">Spatial</a></li>
+          <li><a href="#">Editorial</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <ul>
+          <li><a href="#">Reservations</a></li>
+          <li><a href="#">Journey</a></li>
+          <li><a href="#">Letters</a></li>
+          <li><a href="#">+358 16 ··· ····</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© MMXXVI · Hårka Skog Studio</span>
+      <span>Designed in low light · Pressed by hand</span>
+      <span>Lapland · 66°34′N · 27°12′E</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
